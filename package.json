@@ -1,0 +1,9 @@
+{
+  "name": "blockbox",
+  "version": "0.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "private": true
+}
