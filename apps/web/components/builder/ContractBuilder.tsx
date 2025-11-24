@@ -109,12 +109,36 @@ export default function ContractBuilder() {
     }
   };
 
+  const handleCompile = async () => {
+    const generatedCode = generateSolidity(nodes, edges);
+    try {
+      const response = await fetch('http://localhost:3000/projects/compile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: generatedCode }),
+      });
+      const result = await response.json();
+      if (result.errors) {
+        alert('Compilation Failed: ' + JSON.stringify(result.errors));
+      } else {
+        alert('Compilation Successful!');
+        console.log('Compilation Result:', result);
+      }
+    } catch (error) {
+      console.error('Error compiling:', error);
+      alert('Error compiling contract');
+    }
+  };
+
   return (
     <div className="flex gap-4 h-[80vh]">
       <div className="flex-1 relative border rounded-lg bg-slate-50 dark:bg-slate-950">
         <div className="absolute top-4 right-4 z-10 flex gap-2">
           <Button onClick={handleSave} size="sm" variant="secondary">
             Save
+          </Button>
+          <Button onClick={handleCompile} size="sm" variant="outline">
+            Compile
           </Button>
           <Button onClick={handleGenerate} size="sm">
             <Play className="w-4 h-4 mr-2" />
