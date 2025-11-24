@@ -88,10 +88,34 @@ export default function ContractBuilder() {
     setCode(generatedCode);
   };
 
+  const handleSave = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'My Project', // TODO: Allow user to name project
+          data: { nodes, edges },
+        }),
+      });
+      if (response.ok) {
+        alert('Project saved successfully!');
+      } else {
+        alert('Failed to save project');
+      }
+    } catch (error) {
+      console.error('Error saving project:', error);
+      alert('Error saving project');
+    }
+  };
+
   return (
     <div className="flex gap-4 h-[80vh]">
       <div className="flex-1 relative border rounded-lg bg-slate-50 dark:bg-slate-950">
         <div className="absolute top-4 right-4 z-10 flex gap-2">
+          <Button onClick={handleSave} size="sm" variant="secondary">
+            Save
+          </Button>
           <Button onClick={handleGenerate} size="sm">
             <Play className="w-4 h-4 mr-2" />
             Generate Code

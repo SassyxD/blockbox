@@ -39,7 +39,7 @@ export function generateSolidity(nodes: Node[], edges: Edge[]): string {
     const f = n.data as FunctionData;
     const inputs = f.inputs.map((i) => `${i.type} ${i.name}`).join(', ');
     const outputs = f.outputs.length > 0 
-      ? ` returns (${f.outputs.map((o) => `${o.type} ${o.name}`).join(', ')})` 
+      ? ` returns (${f.outputs.map((o) => `${o.type}${o.name ? ' ' + o.name : ''}`).join(', ')})` 
       : '';
     
     code += `    function ${f.name}(${inputs}) ${f.visibility} ${f.mutability}${outputs} {\n`;
